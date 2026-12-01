@@ -1,0 +1,5 @@
+--text: #040316;
+--background: #ffeeb8;
+--primary: #ffd900;
+--secondary: #cdb73c;
+--accent: #ff983d;

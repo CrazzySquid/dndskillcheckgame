@@ -1,0 +1,247 @@
+[gd_scene format=3 uid="uid://ci5luvdngfq8k"]
+
+[ext_resource type="Theme" uid="uid://brlt8j1kkwvwq" path="res://styling/StandardTextTheme.tres" id="1_tlof8"]
+[ext_resource type="StyleBox" uid="uid://bbcj6nr7fy3o7" path="res://styling/SearchBarNormal.tres" id="2_u2h2t"]
+[ext_resource type="StyleBox" uid="uid://bhtyqj2fbowq8" path="res://styling/SearchBarFocus.tres" id="3_1xmh7"]
+[ext_resource type="StyleBox" uid="uid://b1x7sclmljhtn" path="res://styling/buttons/ButtonNormal.tres" id="4_yai64"]
+[ext_resource type="StyleBox" uid="uid://dahxpg51f2ow8" path="res://styling/buttons/ButtonPressed.tres" id="5_sequu"]
+[ext_resource type="Texture2D" uid="uid://crnc8xe7v1k6d" path="res://textures/RunButton.png" id="6_4iptw"]
+[ext_resource type="Texture2D" uid="uid://4r28qclrnbwu" path="res://textures/RunButtonPressed.png" id="7_6q8xu"]
+[ext_resource type="Texture2D" uid="uid://dax2i3en8hywl" path="res://textures/CopyButton.png" id="8_6q8xu"]
+[ext_resource type="Texture2D" uid="uid://dwsr6sy6pc5b" path="res://textures/CopyButtonPressed.png" id="9_u3xq5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1xmh7"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[node name="SceneOverview" type="Control" unique_id=1626215405]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=455331895]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.93333334, 0.72156864, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1696898712]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_right = 5
+
+[node name="Layout" type="VBoxContainer" parent="MarginContainer" unique_id=274233028]
+layout_mode = 2
+
+[node name="HeadingContainer" type="PanelContainer" parent="MarginContainer/Layout" unique_id=1989700067]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xmh7")
+
+[node name="Heading" type="Label" parent="MarginContainer/Layout/HeadingContainer" unique_id=289557492]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "My Scenes"
+
+[node name="SearchBar" type="LineEdit" parent="MarginContainer/Layout" unique_id=1135444675]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0, 0, 0, 0.6)
+theme_override_styles/normal = ExtResource("2_u2h2t")
+theme_override_styles/read_only = ExtResource("2_u2h2t")
+theme_override_styles/focus = ExtResource("3_1xmh7")
+placeholder_text = "Search..."
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Layout" unique_id=1984606237]
+layout_mode = 2
+
+[node name="FilterButtonPresets" type="Button" parent="MarginContainer/Layout/HBoxContainer" unique_id=399614631]
+custom_maximum_size = Vector2(-1, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = ExtResource("4_yai64")
+theme_override_styles/pressed = ExtResource("5_sequu")
+theme_override_styles/hover = ExtResource("5_sequu")
+toggle_mode = true
+text = "Presets"
+
+[node name="FilterButtonOwn" type="Button" parent="MarginContainer/Layout/HBoxContainer" unique_id=261678465]
+custom_maximum_size = Vector2(-1, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = ExtResource("4_yai64")
+theme_override_styles/pressed = ExtResource("5_sequu")
+theme_override_styles/hover = ExtResource("5_sequu")
+toggle_mode = true
+text = "Mine"
+
+[node name="FilterButtonMarket" type="Button" parent="MarginContainer/Layout/HBoxContainer" unique_id=707491424]
+custom_maximum_size = Vector2(-1, 15)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = ExtResource("4_yai64")
+theme_override_styles/pressed = ExtResource("5_sequu")
+theme_override_styles/hover = ExtResource("5_sequu")
+toggle_mode = true
+text = "Others"
+
+[node name="SceneContainer" type="VBoxContainer" parent="MarginContainer/Layout" unique_id=1134894331]
+layout_mode = 2
+
+[node name="ExampleScene" type="HBoxContainer" parent="MarginContainer/Layout/SceneContainer" unique_id=1973546694]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/SceneContainer/ExampleScene" unique_id=1154144461]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "idonnowhatiub iuh j"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/SceneContainer/ExampleScene" unique_id=1074159123]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/SceneContainer/ExampleScene/StatContainer" unique_id=1696711134]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex,"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/SceneContainer/ExampleScene/StatContainer" unique_id=400893466]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/SceneContainer/ExampleScene" unique_id=2035880899]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/SceneContainer/ExampleScene" unique_id=1947615927]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4
+
+[node name="ExampleScene2" type="HBoxContainer" parent="MarginContainer/Layout/SceneContainer" unique_id=1778722783]
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/SceneContainer/ExampleScene2" unique_id=1889972172]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Examplewith long name"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/SceneContainer/ExampleScene2" unique_id=812445112]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/SceneContainer/ExampleScene2/StatContainer" unique_id=217417708]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/SceneContainer/ExampleScene2/StatContainer" unique_id=775073231]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton [CHANGE TO TEXTURE]" type="Button" parent="MarginContainer/Layout/SceneContainer/ExampleScene2" unique_id=1760555197]
+layout_mode = 2
+text = "R"
+
+[node name="CopyButton [CHANGE TO TEXTURE]" type="Button" parent="MarginContainer/Layout/SceneContainer/ExampleScene2" unique_id=118943058]
+layout_mode = 2
+text = "C"
+
+[node name="ExampleScene3" type="HBoxContainer" parent="MarginContainer/Layout/SceneContainer" unique_id=1468564916]
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/SceneContainer/ExampleScene3" unique_id=1682325895]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Example"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/SceneContainer/ExampleScene3" unique_id=381520755]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/SceneContainer/ExampleScene3/StatContainer" unique_id=1871048318]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/SceneContainer/ExampleScene3/StatContainer" unique_id=633802431]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton [CHANGE TO TEXTURE]" type="Button" parent="MarginContainer/Layout/SceneContainer/ExampleScene3" unique_id=1562542313]
+layout_mode = 2
+text = "R"
+
+[node name="CopyButton [CHANGE TO TEXTURE]" type="Button" parent="MarginContainer/Layout/SceneContainer/ExampleScene3" unique_id=180142183]
+layout_mode = 2
+text = "C"
