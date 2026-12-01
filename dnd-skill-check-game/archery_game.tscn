@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c4o4d4rck5uq8"]
+
+[node name="ArcheryGame" type="Node2D" unique_id=313590549]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1081300704]
+offset_right = 40.0
+offset_bottom = 40.0
