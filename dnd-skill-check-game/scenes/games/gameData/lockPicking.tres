@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BaseGame" format=3 uid="uid://53nr02curhuk"]
+
+[ext_resource type="PackedScene" uid="uid://bdogtal7wikmo" path="res://scenes/games/gameScenes/lock_picking.tscn" id="1_go806"]
+[ext_resource type="Script" uid="uid://byajp1fnvkc3a" path="res://resources/BaseGame.gd" id="2_x3jqf"]
+[ext_resource type="Script" uid="uid://c85t41jgj3j63" path="res://resources/Tag.gd" id="3_cl3qb"]
+
+[resource]
+script = ExtResource("2_x3jqf")
+displayName = "Lock Picking"
+scene = ExtResource("1_go806")
+stat_types = Array[int]([3])
+skill_types = Array[int]([2])
+link = "https://de.wikipedia.org/wiki/Lockpicking"
+description = "you pick a lock n stuff"
+metadata/_custom_type_script = "uid://byajp1fnvkc3a"

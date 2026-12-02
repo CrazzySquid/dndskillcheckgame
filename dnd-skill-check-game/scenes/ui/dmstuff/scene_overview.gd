@@ -1,10 +1,18 @@
 extends Control
 
+@export var games: Array[BaseGame] = []
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass
+func _ready():
+	populateGameList()
+	
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+
+func populateGameList():
+	for game in games:
+		addGameNodeToTree(game)
+
+func addGameNodeToTree(game):
+	var scene = load("res://scenes/ui/dmstuff/GameListItem.tscn")
+	var instance = scene.instantiate()
+	instance.gameName = game.displayName
+	$MarginContainer/Layout/ScrollContainer/GameContainer.add_child(instance)

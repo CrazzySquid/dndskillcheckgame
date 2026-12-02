@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://c3syi82pqlkp0"]
+
+[ext_resource type="Script" uid="uid://7y6tbo211m0r" path="res://scenes/ui/dmstuff/game_list_item.gd" id="1_mfohb"]
+[ext_resource type="Theme" uid="uid://brlt8j1kkwvwq" path="res://styling/StandardTextTheme.tres" id="1_mkoqs"]
+[ext_resource type="Texture2D" uid="uid://crnc8xe7v1k6d" path="res://textures/RunButton.png" id="2_mfohb"]
+[ext_resource type="Texture2D" uid="uid://4r28qclrnbwu" path="res://textures/RunButtonPressed.png" id="3_cjd5c"]
+[ext_resource type="Texture2D" uid="uid://dax2i3en8hywl" path="res://textures/CopyButton.png" id="4_0lv1p"]
+[ext_resource type="Texture2D" uid="uid://dwsr6sy6pc5b" path="res://textures/CopyButtonPressed.png" id="5_ntc1q"]
+
+[node name="GameListItem" type="HBoxContainer" unique_id=432588461]
+custom_maximum_size = Vector2(-1, 20)
+script = ExtResource("1_mfohb")
+
+[node name="Name" type="Label" parent="." unique_id=2146888185]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_mkoqs")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Loading..."
+text_overrun_behavior = 5
+
+[node name="Stats" type="Label" parent="." unique_id=2120523892]
+layout_mode = 2
+theme = ExtResource("1_mkoqs")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "-"
+
+[node name="RunButton" type="TextureButton" parent="." unique_id=164856828]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("2_mfohb")
+texture_pressed = ExtResource("3_cjd5c")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="." unique_id=2061328350]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("4_0lv1p")
+texture_pressed = ExtResource("5_ntc1q")
+stretch_mode = 4

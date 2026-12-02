@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BaseGame" format=3 uid="uid://cv21k3sclqqgw"]
+
+[ext_resource type="PackedScene" uid="uid://c4o4d4rck5uq8" path="res://scenes/games/gameScenes/archery.tscn" id="1_ryv5f"]
+[ext_resource type="Script" uid="uid://byajp1fnvkc3a" path="res://resources/BaseGame.gd" id="2_0n8oc"]
+[ext_resource type="Script" uid="uid://c85t41jgj3j63" path="res://resources/Tag.gd" id="3_3q4tl"]
+
+[resource]
+script = ExtResource("2_0n8oc")
+displayName = "Archery"
+scene = ExtResource("1_ryv5f")
+stat_types = Array[int]([1])
+link = "https://en.wikipedia.org/wiki/Archery"
+description = "You kinda like shoot an arrow and stuff but idk try it out"
+metadata/_custom_type_script = "uid://byajp1fnvkc3a"
