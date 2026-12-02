@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://ci5luvdngfq8k"]
 
 [ext_resource type="Theme" uid="uid://brlt8j1kkwvwq" path="res://styling/StandardTextTheme.tres" id="1_tlof8"]
+[ext_resource type="Script" uid="uid://dit6aykcecwhv" path="res://scenes/ui/dmstuff/scene_overview.gd" id="1_y0y2h"]
 [ext_resource type="StyleBox" uid="uid://bbcj6nr7fy3o7" path="res://styling/SearchBarNormal.tres" id="2_u2h2t"]
 [ext_resource type="StyleBox" uid="uid://bhtyqj2fbowq8" path="res://styling/SearchBarFocus.tres" id="3_1xmh7"]
 [ext_resource type="StyleBox" uid="uid://b1x7sclmljhtn" path="res://styling/buttons/ButtonNormal.tres" id="4_yai64"]
 [ext_resource type="StyleBox" uid="uid://dahxpg51f2ow8" path="res://styling/buttons/ButtonPressed.tres" id="5_sequu"]
 [ext_resource type="Texture2D" uid="uid://crnc8xe7v1k6d" path="res://textures/RunButton.png" id="6_4iptw"]
 [ext_resource type="Texture2D" uid="uid://4r28qclrnbwu" path="res://textures/RunButtonPressed.png" id="7_6q8xu"]
+[ext_resource type="Theme" uid="uid://dere2fwomlgnt" path="res://styling/ScrollContainer.tres" id="7_xdvxs"]
 [ext_resource type="Texture2D" uid="uid://dax2i3en8hywl" path="res://textures/CopyButton.png" id="8_6q8xu"]
 [ext_resource type="Texture2D" uid="uid://dwsr6sy6pc5b" path="res://textures/CopyButtonPressed.png" id="9_u3xq5"]
 
@@ -26,6 +28,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_y0y2h")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=455331895]
 layout_mode = 1
@@ -44,7 +47,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 3
 theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 3
 
 [node name="Layout" type="VBoxContainer" parent="MarginContainer" unique_id=274233028]
 layout_mode = 2
@@ -73,10 +78,10 @@ theme_override_styles/read_only = ExtResource("2_u2h2t")
 theme_override_styles/focus = ExtResource("3_1xmh7")
 placeholder_text = "Search..."
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Layout" unique_id=1984606237]
+[node name="FilterContainer" type="HBoxContainer" parent="MarginContainer/Layout" unique_id=1984606237]
 layout_mode = 2
 
-[node name="FilterButtonPresets" type="Button" parent="MarginContainer/Layout/HBoxContainer" unique_id=399614631]
+[node name="FilterButtonPresets" type="Button" parent="MarginContainer/Layout/FilterContainer" unique_id=399614631]
 custom_maximum_size = Vector2(-1, 15)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -93,7 +98,7 @@ theme_override_styles/hover = ExtResource("5_sequu")
 toggle_mode = true
 text = "Presets"
 
-[node name="FilterButtonOwn" type="Button" parent="MarginContainer/Layout/HBoxContainer" unique_id=261678465]
+[node name="FilterButtonOwn" type="Button" parent="MarginContainer/Layout/FilterContainer" unique_id=261678465]
 custom_maximum_size = Vector2(-1, 15)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -110,7 +115,7 @@ theme_override_styles/hover = ExtResource("5_sequu")
 toggle_mode = true
 text = "Mine"
 
-[node name="FilterButtonMarket" type="Button" parent="MarginContainer/Layout/HBoxContainer" unique_id=707491424]
+[node name="FilterButtonMarket" type="Button" parent="MarginContainer/Layout/FilterContainer" unique_id=707491424]
 custom_maximum_size = Vector2(-1, 15)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -127,38 +132,47 @@ theme_override_styles/hover = ExtResource("5_sequu")
 toggle_mode = true
 text = "Others"
 
-[node name="SceneContainer" type="VBoxContainer" parent="MarginContainer/Layout" unique_id=1134894331]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/Layout" unique_id=1505854489]
 layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("7_xdvxs")
+theme_override_constants/scrollbar_h_separation = 2
+horizontal_scroll_mode = 0
 
-[node name="ExampleScene" type="HBoxContainer" parent="MarginContainer/Layout/SceneContainer" unique_id=1973546694]
+[node name="SceneContainer" type="VBoxContainer" parent="MarginContainer/Layout/ScrollContainer" unique_id=1134894331]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ExampleScene" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=1973546694]
 custom_maximum_size = Vector2(-1, 20)
 layout_mode = 2
 
-[node name="SceneName" type="Label" parent="MarginContainer/Layout/SceneContainer/ExampleScene" unique_id=1154144461]
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene" unique_id=1154144461]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("1_tlof8")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "idonnowhatiub iuh j"
+text = "yoyo what u doin"
 text_overrun_behavior = 5
 
-[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/SceneContainer/ExampleScene" unique_id=1074159123]
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene" unique_id=1074159123]
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="Dex" type="Label" parent="MarginContainer/Layout/SceneContainer/ExampleScene/StatContainer" unique_id=1696711134]
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene/StatContainer" unique_id=1696711134]
 layout_mode = 2
 theme = ExtResource("1_tlof8")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Dex,"
 
-[node name="Cha" type="Label" parent="MarginContainer/Layout/SceneContainer/ExampleScene/StatContainer" unique_id=400893466]
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene/StatContainer" unique_id=400893466]
 layout_mode = 2
 theme = ExtResource("1_tlof8")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Cha"
 
-[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/SceneContainer/ExampleScene" unique_id=2035880899]
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene" unique_id=2035880899]
 custom_maximum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -167,7 +181,7 @@ texture_normal = ExtResource("6_4iptw")
 texture_pressed = ExtResource("7_6q8xu")
 stretch_mode = 5
 
-[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/SceneContainer/ExampleScene" unique_id=1947615927]
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene" unique_id=1947615927]
 custom_maximum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -176,45 +190,11 @@ texture_normal = ExtResource("8_6q8xu")
 texture_pressed = ExtResource("9_u3xq5")
 stretch_mode = 4
 
-[node name="ExampleScene2" type="HBoxContainer" parent="MarginContainer/Layout/SceneContainer" unique_id=1778722783]
+[node name="ExampleScene2" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=1094581447]
+custom_maximum_size = Vector2(-1, 20)
 layout_mode = 2
 
-[node name="SceneName" type="Label" parent="MarginContainer/Layout/SceneContainer/ExampleScene2" unique_id=1889972172]
-layout_mode = 2
-size_flags_horizontal = 3
-theme = ExtResource("1_tlof8")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Examplewith long name"
-text_overrun_behavior = 5
-
-[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/SceneContainer/ExampleScene2" unique_id=812445112]
-layout_mode = 2
-size_flags_vertical = 4
-
-[node name="Dex" type="Label" parent="MarginContainer/Layout/SceneContainer/ExampleScene2/StatContainer" unique_id=217417708]
-layout_mode = 2
-theme = ExtResource("1_tlof8")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Dex"
-
-[node name="Cha" type="Label" parent="MarginContainer/Layout/SceneContainer/ExampleScene2/StatContainer" unique_id=775073231]
-layout_mode = 2
-theme = ExtResource("1_tlof8")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Cha"
-
-[node name="RunButton [CHANGE TO TEXTURE]" type="Button" parent="MarginContainer/Layout/SceneContainer/ExampleScene2" unique_id=1760555197]
-layout_mode = 2
-text = "R"
-
-[node name="CopyButton [CHANGE TO TEXTURE]" type="Button" parent="MarginContainer/Layout/SceneContainer/ExampleScene2" unique_id=118943058]
-layout_mode = 2
-text = "C"
-
-[node name="ExampleScene3" type="HBoxContainer" parent="MarginContainer/Layout/SceneContainer" unique_id=1468564916]
-layout_mode = 2
-
-[node name="SceneName" type="Label" parent="MarginContainer/Layout/SceneContainer/ExampleScene3" unique_id=1682325895]
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene2" unique_id=1061081388]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("1_tlof8")
@@ -222,26 +202,910 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Example"
 text_overrun_behavior = 5
 
-[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/SceneContainer/ExampleScene3" unique_id=381520755]
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene2" unique_id=348495473]
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="Dex" type="Label" parent="MarginContainer/Layout/SceneContainer/ExampleScene3/StatContainer" unique_id=1871048318]
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene2/StatContainer" unique_id=809807838]
 layout_mode = 2
 theme = ExtResource("1_tlof8")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Dex"
+text = "Dex,"
 
-[node name="Cha" type="Label" parent="MarginContainer/Layout/SceneContainer/ExampleScene3/StatContainer" unique_id=633802431]
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene2/StatContainer" unique_id=538730171]
 layout_mode = 2
 theme = ExtResource("1_tlof8")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Cha"
 
-[node name="RunButton [CHANGE TO TEXTURE]" type="Button" parent="MarginContainer/Layout/SceneContainer/ExampleScene3" unique_id=1562542313]
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene2" unique_id=1523752299]
+custom_maximum_size = Vector2(20, 20)
 layout_mode = 2
-text = "R"
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
 
-[node name="CopyButton [CHANGE TO TEXTURE]" type="Button" parent="MarginContainer/Layout/SceneContainer/ExampleScene3" unique_id=180142183]
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene2" unique_id=36548723]
+custom_maximum_size = Vector2(20, 20)
 layout_mode = 2
-text = "C"
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4
+
+[node name="ExampleScene3" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=389387916]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene3" unique_id=1526864269]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "bla bla bla bla"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene3" unique_id=124269797]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene3/StatContainer" unique_id=110016714]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex,"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene3/StatContainer" unique_id=1259727809]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene3" unique_id=619624613]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene3" unique_id=1445784038]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4
+
+[node name="ExampleScene4" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=378048485]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene4" unique_id=1777588238]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "yoyo what u doin"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene4" unique_id=1371597676]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene4/StatContainer" unique_id=1725529318]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex,"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene4/StatContainer" unique_id=578695265]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene4" unique_id=1765756581]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene4" unique_id=293347140]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4
+
+[node name="ExampleScene5" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=417525813]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene5" unique_id=61012982]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Example"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene5" unique_id=392122212]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene5/StatContainer" unique_id=169898496]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex,"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene5/StatContainer" unique_id=1971957216]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene5" unique_id=1465960134]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene5" unique_id=9486372]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4
+
+[node name="ExampleScene6" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=1677707840]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene6" unique_id=239446515]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "bla bla bla bla"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene6" unique_id=29834019]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene6/StatContainer" unique_id=1674303013]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex,"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene6/StatContainer" unique_id=241508976]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene6" unique_id=504591571]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene6" unique_id=1985819377]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4
+
+[node name="ExampleScene7" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=1340607921]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene7" unique_id=2067817385]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "yoyo what u doin"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene7" unique_id=1660816978]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene7/StatContainer" unique_id=979050641]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex,"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene7/StatContainer" unique_id=1826157826]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene7" unique_id=1097692099]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene7" unique_id=1029097689]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4
+
+[node name="ExampleScene8" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=1120163156]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene8" unique_id=909280567]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Example"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene8" unique_id=1341841819]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene8/StatContainer" unique_id=350549512]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex,"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene8/StatContainer" unique_id=769208687]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene8" unique_id=1493969628]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene8" unique_id=57144774]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4
+
+[node name="ExampleScene9" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=1472341556]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene9" unique_id=743948444]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "bla bla bla bla"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene9" unique_id=1443964985]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene9/StatContainer" unique_id=1143782887]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex,"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene9/StatContainer" unique_id=1061161721]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene9" unique_id=628786199]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene9" unique_id=1710981936]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4
+
+[node name="ExampleScene10" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=1227431757]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene10" unique_id=1294837090]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "yoyo what u doin"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene10" unique_id=1598856276]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene10/StatContainer" unique_id=206960108]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex,"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene10/StatContainer" unique_id=271541860]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene10" unique_id=326369235]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene10" unique_id=503394565]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4
+
+[node name="ExampleScene11" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=1448863853]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene11" unique_id=156834060]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Example"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene11" unique_id=2119694730]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene11/StatContainer" unique_id=1537831183]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex,"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene11/StatContainer" unique_id=430860429]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene11" unique_id=1866009124]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene11" unique_id=1635814907]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4
+
+[node name="ExampleScene12" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=279029783]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene12" unique_id=1375794381]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "bla bla bla bla"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene12" unique_id=68046766]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene12/StatContainer" unique_id=1225978708]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex,"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene12/StatContainer" unique_id=352795297]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene12" unique_id=2122298962]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene12" unique_id=520578476]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4
+
+[node name="ExampleScene13" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=1815473167]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene13" unique_id=1234879592]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "yoyo what u doin"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene13" unique_id=1103267111]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene13/StatContainer" unique_id=1911502884]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex,"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene13/StatContainer" unique_id=231007256]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene13" unique_id=324681509]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene13" unique_id=1178802556]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4
+
+[node name="ExampleScene14" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=1939529247]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene14" unique_id=119706763]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Example"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene14" unique_id=1088793357]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene14/StatContainer" unique_id=656932819]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex,"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene14/StatContainer" unique_id=1829353035]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene14" unique_id=401591391]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene14" unique_id=217065946]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4
+
+[node name="ExampleScene15" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=1770176539]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene15" unique_id=1036170537]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "bla bla bla bla"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene15" unique_id=468507625]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene15/StatContainer" unique_id=572428644]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex,"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene15/StatContainer" unique_id=944620032]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene15" unique_id=1383198810]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene15" unique_id=1788471818]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4
+
+[node name="ExampleScene16" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=1411912385]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene16" unique_id=1335143788]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "yoyo what u doin"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene16" unique_id=298540464]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene16/StatContainer" unique_id=667144026]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex,"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene16/StatContainer" unique_id=2055224053]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene16" unique_id=1894330461]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene16" unique_id=1138507823]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4
+
+[node name="ExampleScene17" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=251843128]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene17" unique_id=1528446976]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Example"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene17" unique_id=1460327040]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene17/StatContainer" unique_id=780572957]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex,"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene17/StatContainer" unique_id=1677352067]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene17" unique_id=1161830400]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene17" unique_id=1232885601]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4
+
+[node name="ExampleScene18" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=346831663]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene18" unique_id=634280154]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "bla bla bla bla"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene18" unique_id=1861678203]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene18/StatContainer" unique_id=1232944905]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex,"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene18/StatContainer" unique_id=96994347]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene18" unique_id=830208782]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene18" unique_id=105322065]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4
+
+[node name="ExampleScene19" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=1838923024]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene19" unique_id=1230453431]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "yoyo what u doin"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene19" unique_id=1935217356]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene19/StatContainer" unique_id=1855816706]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex,"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene19/StatContainer" unique_id=592126868]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene19" unique_id=2102226338]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene19" unique_id=98393468]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4
+
+[node name="ExampleScene20" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=545902283]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene20" unique_id=1772231339]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Example"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene20" unique_id=1879895865]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene20/StatContainer" unique_id=546819790]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex,"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene20/StatContainer" unique_id=294861554]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene20" unique_id=1967411109]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene20" unique_id=1233334506]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4
+
+[node name="ExampleScene21" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer" unique_id=1636970081]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+
+[node name="SceneName" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene21" unique_id=777235144]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "bla bla bla bla"
+text_overrun_behavior = 5
+
+[node name="StatContainer" type="HBoxContainer" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene21" unique_id=1998072026]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Dex" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene21/StatContainer" unique_id=40822077]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Dex,"
+
+[node name="Cha" type="Label" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene21/StatContainer" unique_id=318719560]
+layout_mode = 2
+theme = ExtResource("1_tlof8")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Cha"
+
+[node name="RunButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene21" unique_id=2072611448]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4iptw")
+texture_pressed = ExtResource("7_6q8xu")
+stretch_mode = 5
+
+[node name="CopyButton" type="TextureButton" parent="MarginContainer/Layout/ScrollContainer/SceneContainer/ExampleScene21" unique_id=771580522]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("8_6q8xu")
+texture_pressed = ExtResource("9_u3xq5")
+stretch_mode = 4

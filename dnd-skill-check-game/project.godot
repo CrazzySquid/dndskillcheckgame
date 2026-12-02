@@ -11,8 +11,14 @@ config_version=5
 [application]
 
 config/name="DndSkillCheckGame"
+run/main_scene="uid://ci5luvdngfq8k"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*uid://cod766byf3vrm"
+Utils="*uid://bddha8ppgylos"
 
 [display]
 
