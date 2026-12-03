@@ -9,6 +9,6 @@ script = ExtResource("2_0n8oc")
 displayName = "Archery"
 scene = ExtResource("1_ryv5f")
 stat_types = Array[int]([1])
-link = "https://en.wikipedia.org/wiki/Archery"
+link = "https://crazzysquid.github.io/dndskillcheckgame/?scene=archery"
 description = "You kinda like shoot an arrow and stuff but idk try it out"
 metadata/_custom_type_script = "uid://byajp1fnvkc3a"

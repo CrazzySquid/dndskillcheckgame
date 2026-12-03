@@ -10,6 +10,6 @@ displayName = "Lock Picking"
 scene = ExtResource("1_go806")
 stat_types = Array[int]([3])
 skill_types = Array[int]([2])
-link = "https://de.wikipedia.org/wiki/Lockpicking"
+link = "https://crazzysquid.github.io/dndskillcheckgame/?scene=lock_picking"
 description = "you pick a lock n stuff"
 metadata/_custom_type_script = "uid://byajp1fnvkc3a"

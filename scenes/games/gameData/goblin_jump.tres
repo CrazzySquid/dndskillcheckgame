@@ -10,7 +10,7 @@ displayName = "Goblin Jump n' Run"
 scene = ExtResource("1_jltck")
 stat_types = Array[int]([3])
 skill_types = Array[int]([1])
-link = "https://de.wikipedia.org/wiki/Goblin"
+link = "https://crazzysquid.github.io/dndskillcheckgame/?scene=goblin_jump"
 description = "You mind control a poor fckin goblin for funsies wth"
 category = 1
 metadata/_custom_type_script = "uid://byajp1fnvkc3a"
