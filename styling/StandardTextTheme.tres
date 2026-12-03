@@ -4,7 +4,7 @@
 
 [resource]
 default_font = ExtResource("1_u30nt")
-default_font_size = 12
+default_font_size = 24
 /colors/IdkRedIg = Color(1, 0, 0, 1)
 /colors/Standard = Color(0, 0, 0, 1)
 /font_sizes/Heading = 20

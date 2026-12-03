@@ -22,8 +22,8 @@ Utils="*uid://bddha8ppgylos"
 
 [display]
 
-window/size/viewport_width=180
-window/size/viewport_height=320
+window/size/viewport_width=360
+window/size/viewport_height=640
 window/stretch/mode="viewport"
 window/handheld/orientation=1
 

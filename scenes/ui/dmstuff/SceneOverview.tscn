@@ -63,7 +63,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_1xmh7")
 layout_mode = 2
 theme = ExtResource("1_tlof8")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 40
 text = "My Scenes"
 
 [node name="SearchBar" type="LineEdit" parent="MarginContainer/Layout" unique_id=1135444675]
@@ -83,7 +83,7 @@ placeholder_text = "Search..."
 layout_mode = 2
 
 [node name="FilterButtonPresets" type="Button" parent="MarginContainer/Layout/FilterContainer" unique_id=399614631]
-custom_maximum_size = Vector2(-1, 15)
+custom_maximum_size = Vector2(-1, 30)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -95,12 +95,12 @@ theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = ExtResource("4_yai64")
 theme_override_styles/pressed = ExtResource("5_sequu")
-theme_override_styles/hover = ExtResource("5_sequu")
+theme_override_styles/hover = ExtResource("4_yai64")
 toggle_mode = true
 text = "Presets"
 
 [node name="FilterButtonOwn" type="Button" parent="MarginContainer/Layout/FilterContainer" unique_id=261678465]
-custom_maximum_size = Vector2(-1, 15)
+custom_maximum_size = Vector2(-1, 30)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -112,12 +112,12 @@ theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = ExtResource("4_yai64")
 theme_override_styles/pressed = ExtResource("5_sequu")
-theme_override_styles/hover = ExtResource("5_sequu")
+theme_override_styles/hover = ExtResource("4_yai64")
 toggle_mode = true
 text = "Mine"
 
 [node name="FilterButtonMarket" type="Button" parent="MarginContainer/Layout/FilterContainer" unique_id=707491424]
-custom_maximum_size = Vector2(-1, 15)
+custom_maximum_size = Vector2(-1, 30)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -129,7 +129,7 @@ theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = ExtResource("4_yai64")
 theme_override_styles/pressed = ExtResource("5_sequu")
-theme_override_styles/hover = ExtResource("5_sequu")
+theme_override_styles/hover = ExtResource("4_yai64")
 toggle_mode = true
 text = "Others"
 
