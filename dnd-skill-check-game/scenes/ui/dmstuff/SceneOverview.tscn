@@ -9,6 +9,7 @@
 [ext_resource type="Resource" uid="uid://53nr02curhuk" path="res://scenes/games/gameData/lockPicking.tres" id="4_pgg41"]
 [ext_resource type="StyleBox" uid="uid://b1x7sclmljhtn" path="res://styling/buttons/ButtonNormal.tres" id="4_yai64"]
 [ext_resource type="StyleBox" uid="uid://dahxpg51f2ow8" path="res://styling/buttons/ButtonPressed.tres" id="5_sequu"]
+[ext_resource type="Resource" uid="uid://c6cp82roblpjg" path="res://scenes/games/gameData/goblin_jump.tres" id="5_xdvxs"]
 [ext_resource type="Theme" uid="uid://dere2fwomlgnt" path="res://styling/ScrollContainer.tres" id="7_xdvxs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1xmh7"]
@@ -28,7 +29,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_y0y2h")
-games = Array[ExtResource("2_xdvxs")]([ExtResource("3_5f2ge"), ExtResource("4_pgg41")])
+games = Array[ExtResource("2_xdvxs")]([ExtResource("3_5f2ge"), ExtResource("4_pgg41"), ExtResource("5_xdvxs")])
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=455331895]
 layout_mode = 1

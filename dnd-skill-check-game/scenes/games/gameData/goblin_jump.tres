@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BaseGame" format=3 uid="uid://c6cp82roblpjg"]
+
+[ext_resource type="PackedScene" uid="uid://5jyd5kb8k1hl" path="res://scenes/games/gameScenes/goblin_jump.tscn" id="1_jltck"]
+[ext_resource type="Script" uid="uid://byajp1fnvkc3a" path="res://resources/BaseGame.gd" id="2_ee0aq"]
+[ext_resource type="Script" uid="uid://c85t41jgj3j63" path="res://resources/Tag.gd" id="3_7gglb"]
+
+[resource]
+script = ExtResource("2_ee0aq")
+displayName = "Goblin Jump n' Run"
+scene = ExtResource("1_jltck")
+stat_types = Array[int]([3])
+skill_types = Array[int]([1])
+link = "https://de.wikipedia.org/wiki/Goblin"
+description = "You mind control a poor fckin goblin for funsies wth"
+category = 1
+metadata/_custom_type_script = "uid://byajp1fnvkc3a"

@@ -42,3 +42,6 @@ size_flags_vertical = 4
 texture_normal = ExtResource("4_0lv1p")
 texture_pressed = ExtResource("5_ntc1q")
 stretch_mode = 4
+
+[connection signal="pressed" from="RunButton" to="." method="_on_run_button_pressed"]
+[connection signal="pressed" from="CopyButton" to="." method="_on_copy_button_pressed"]

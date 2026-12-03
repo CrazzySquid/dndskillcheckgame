@@ -65,4 +65,6 @@ func addGameNodeToTree(game):
 	instance.gameName = game.displayName
 	instance.stats = game.getUniqueStats()
 	instance.category = game.category
+	instance.link = game.link
+	instance.scene = game.scene
 	$MarginContainer/Layout/ScrollContainer/GameContainer.add_child(instance)
