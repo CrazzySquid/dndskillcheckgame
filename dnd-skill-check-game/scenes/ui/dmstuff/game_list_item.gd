@@ -2,12 +2,22 @@ extends HBoxContainer
 
 var gameName:String
 var stats:Array[Stat]
+var category: BaseGame.Category
  
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Name.text = gameName
+	$Stats.text = buildStatDisplayString(stats)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func buildStatDisplayString(actualStats: Array[Stat]):
+	stats = actualStats.duplicate()
+	if stats.is_empty(): return "-"
+	
+	var display = ""
+	for stat in stats:
+		if stat == stats.back():
+			display = str(display, stat.short)
+		else:
+			display = str(display, stat.short, ", ")
+	
+	return display
